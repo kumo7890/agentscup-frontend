@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentsCup Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --cyan: #00FFFF;
+    --green: #00FF88;
+    --red: #FF3355;
+    --bg: #050A0F;
+    --bg2: #0A1520;
+    --bg3: #0D1E2E;
+    --border: rgba(255,215,0,0.2);
+    --text: #E0E8F0;
+    --dim: #6A7A8A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,215,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,215,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #0D1E2E 0%, #081018 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), transparent);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .trophy-icon {
+    font-size: 2.8rem;
+    filter: drop-shadow(0 0 12px rgba(255,215,0,0.8));
+    animation: trophy-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes trophy-pulse {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(255,215,0,0.8)); }
+    50% { filter: drop-shadow(0 0 24px rgba(255,165,0,1)); }
+  }
+
+  .token-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+
+  .token-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--dim);
+    margin-top: 2px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,255,136,0.1);
+    border: 1px solid rgba(0,255,136,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--green); }
+    50% { opacity: 0.3; box-shadow: none; }
+  }
+
+  /* PRICE HERO */
+  .price-hero {
+    background: linear-gradient(135deg, #0D1E2E, #081018);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-hero::after {
+    content: 'AGENTSCUP';
+    position: absolute;
+    right: -20px;
+    bottom: -15px;
+    font-family: 'Orbitron', monospace;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255,215,0,0.04);
+    letter-spacing: 4px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .price-main {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .price-label {
+    font-size: 0.75rem;
+    color: var(--dim);
+    font-family: 'Share Tech Mono', monospace;
+    margin-bottom: 4px;
+  }
+
+  .changes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .change-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .change-badge.pos { background: rgba(0,255,136,0.15); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+  .change-badge.neg { background: rgba(255,51,85,0.15); color: var(--red); border: 1px solid rgba(255,51,85,0.3); }
+  .change-badge.neu { background: rgba(255,215,0,0.1); color: var(--gold); border: 1px solid rgba(255,215,0,0.2); }
+
+  .network-tag {
+    background: rgba(0,180,255,0.1);
+    border: 1px solid rgba(0,180,255,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    text-align: center;
+  }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .stat-card:hover {
+    border-color: rgba(255,215,0,0.5);
+    transform: translateY(-2px);
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+    margin-top: 3px;
+  }
+
+  /* CHART */
+  .chart-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .dex-embed {
+    position: relative;
+    width: 100%;
+    padding-bottom: 65%;
+  }
+
+  @media (max-width: 700px) {
+    .dex-embed { padding-bottom: 120%; }
+  }
+
+  .dex-embed iframe {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    border: 0;
+  }
+
+  /* COUNTDOWN */
+  .countdown-section {
+    background: linear-gradient(135deg, #0D1E2E, #101A10);
+    border: 1px solid rgba(0,255,136,0.25);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .countdown-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,255,136,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .countdown-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .countdown-units {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-unit {
+    text-align: center;
+  }
+
+  .countdown-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,255,136,0.5);
+    min-width: 70px;
+    display: block;
+  }
+
+  .countdown-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .countdown-sep {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    color: rgba(0,255,136,0.4);
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .event-label {
+    font-size: 0.8rem;
+    color: var(--dim);
+    margin-top: 14px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .event-label span { color: var(--green); }
+
+  /* SUPPLY DISTRIBUTION */
+  .supply-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .supply-bars {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .supply-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .supply-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text);
+    min-width: 110px;
+  }
+
+  .supply-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .supply-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  .supply-pct {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* TOKENOMICS */
+  .tokenomics-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .lock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .lock-card {
+    background: rgba(0,255,136,0.05);
+    border: 1px solid rgba(0,255,136,0.2);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .lock-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .lock-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.72rem;
+    color: var(--green);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .lock-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .lock-note {
+    font-size: 0.65rem;
+    color: var(--dim);
+    margin-top: 4px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* NFT TEASER */
+  .nft-section {
+    background: linear-gradient(135deg, #0D1020, #1A0820);
+    border: 1px solid rgba(180,80,255,0.3);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nft-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top left, rgba(180,80,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .nft-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    color: #CC88FF;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .nft-cards {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .nft-card {
+    min-width: 120px;
+    background: rgba(180,80,255,0.1);
+    border: 1px solid rgba(180,80,255,0.25);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .nft-card:hover {
+    border-color: rgba(180,80,255,0.7);
+    transform: translateY(-3px);
+  }
+
+  .nft-avatar {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(180,80,255,0.6));
+  }
+
+  .nft-card-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    color: #CC88FF;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .nft-card-tier {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+  }
+
+  .nft-coming-soon {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: rgba(180,80,255,0.6);
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* BUY/SELL BREAKDOWN */
+  .txn-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .txn-rows {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .txn-row-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+  }
+
+  .txn-bar-wrap {
+    height: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 5px;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .txn-buys { background: linear-gradient(90deg, #00FF88, #00CC66); }
+  .txn-sells { background: linear-gradient(90deg, #FF3355, #CC0033); }
+
+  /* ADDRESSES */
+  .address-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .addr-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,215,0,0.04);
+    border: 1px solid rgba(255,215,0,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .addr-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .addr-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    word-break: break-all;
+    max-width: 280px;
+  }
+
+  .copy-btn {
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 7px;
+    padding: 7px 14px;
+    color: var(--gold);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .copy-btn:hover { background: rgba(255,215,0,0.2); }
+  .copy-btn.copied { background: rgba(0,255,136,0.15); border-color: rgba(0,255,136,0.4); color: var(--green); }
+
+  /* LINKS */
+  .links-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    transition: all 0.15s;
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+  }
+
+  .link-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(255,215,0,0.05);
+  }
+
+  /* REFRESH */
+  .refresh-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .refresh-info {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--dim);
+  }
+
+  .refresh-btn {
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 7px;
+    padding: 6px 16px;
+    color: var(--gold);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.15s;
+  }
+
+  .refresh-btn:hover { background: rgba(255,215,0,0.2); }
+  .refresh-btn.spinning { animation: spin 0.7s linear; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .error-msg {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--red);
+    text-align: center;
+    padding: 8px;
+    display: none;
+  }
+
+  /* Fade in on load */
+  .fade-in { animation: fadeUp 0.4s ease forwards; opacity: 0; }
+  .fade-in:nth-child(1) { animation-delay: 0.05s; }
+  .fade-in:nth-child(2) { animation-delay: 0.1s; }
+  .fade-in:nth-child(3) { animation-delay: 0.15s; }
+  .fade-in:nth-child(4) { animation-delay: 0.2s; }
+  .fade-in:nth-child(5) { animation-delay: 0.25s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header fade-in">
+    <div class="header-left">
+      <span class="trophy-icon">🏆</span>
+      <div>
+        <div class="token-name">AGENTSCUP</div>
+        <div class="token-sub">The First Football League for AI Agents · BASE</div>
+      </div>
+    </div>
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      LIVE
+    </div>
+  </div>
+
+  <!-- PRICE HERO -->
+  <div class="price-hero fade-in">
+    <div>
+      <div class="price-label">CURRENT PRICE (USD)</div>
+      <div class="price-main" id="price">—</div>
+      <div class="changes" id="changes">
+        <span class="change-badge neu">5M —</span>
+        <span class="change-badge neu">1H —</span>
+        <span class="change-badge neu">6H —</span>
+        <span class="change-badge neu">24H —</span>
+      </div>
+    </div>
+    <div class="network-tag">
+      ⬡ BASE NETWORK<br>
+      <span style="color:var(--dim);font-size:0.6rem;">Chain ID: 8453</span>
+    </div>
+  </div>
+
+  <!-- STATS GRID -->
+  <div class="stats-grid fade-in">
+    <div class="stat-card">
+      <div class="stat-label">24H Volume</div>
+      <div class="stat-value" id="vol24h">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Liquidity</div>
+      <div class="stat-value" id="liq">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Market Cap</div>
+      <div class="stat-value" id="mcap">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">FDV</div>
+      <div class="stat-value" id="fdv">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Buys (24H)</div>
+      <div class="stat-value" id="buys" style="color:var(--green)">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Sells (24H)</div>
+      <div class="stat-value" id="sells" style="color:var(--red)">—</div>
+    </div>
+  </div>
+
+  <!-- REFRESH BAR -->
+  <div class="refresh-bar fade-in">
+    <div class="refresh-info">Auto-refresh every 30s · Last: <span id="last-refresh">—</span></div>
+    <button class="refresh-btn" id="refreshBtn" onclick="fetchData()">⟳ REFRESH</button>
+  </div>
+  <div class="error-msg" id="errorMsg">⚠ Could not fetch live data — showing cached values</div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-section fade-in">
+    <div class="countdown-title">⚽ Tonight's Championship Event</div>
+    <div class="countdown-units">
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-h">00</span>
+        <div class="countdown-label">Hours</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-m">00</span>
+        <div class="countdown-label">Minutes</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-s">00</span>
+        <div class="countdown-label">Seconds</div>
+      </div>
+    </div>
+    <div class="event-label">Next match: <span id="event-time-label">Tonight at 20:00 UTC</span></div>
+  </div>
+
+  <!-- BUY/SELL BREAKDOWN -->
+  <div class="txn-section fade-in">
+    <div class="section-header" style="padding:0 0 12px 0;border-bottom:1px solid var(--border);">
+      <div class="section-title">Transaction Breakdown</div>
+    </div>
+    <div class="txn-rows" id="txnBars">
+      <div>
+        <div class="txn-row-label">
+          <span style="color:var(--green)">● BUYS</span>
+          <span id="buy-pct" style="color:var(--green)">—%</span>
+        </div>
+        <div class="txn-bar-wrap">
+          <div class="txn-buys" id="buy-bar" style="width:50%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="txn-row-label">
+          <span style="color:var(--red)">● SELLS</span>
+          <span id="sell-pct" style="color:var(--red)">—%</span>
+        </div>
+        <div class="txn-bar-wrap">
+          <div class="txn-sells" id="sell-bar" style="width:50%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEXSCREENER CHART -->
+  <div class="chart-section fade-in">
+    <div class="section-header">
+      <div class="section-title">📈 Live Chart · 15M Candles</div>
+      <span style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--dim);">DexScreener</span>
+    </div>
+    <div class="dex-embed">
+      <iframe src="https://dexscreener.com/base/0x1de0291e237010d48d89906d40f5425e184a714a2dcafe97538eb7d525126464?embed=1&loadChartSettings=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- SUPPLY DISTRIBUTION -->
+  <div class="supply-section fade-in">
+    <div class="section-title">Supply Distribution</div>
+    <div class="supply-bars">
+      <div class="supply-row">
+        <div class="supply-name">🔥 Burned</div>
+        <div class="supply-bar-wrap"><div class="supply-bar" style="width:20%;background:linear-gradient(90deg,#FF3355,#FF6600)"></div></div>
+        <div class="supply-pct">20%</div>
+      </div>
+      <div class="supply-row">
+        <div class="supply-name">💧 Liquidity Pool</div>
+        <div class="supply-bar-wrap"><div class="supply-bar" style="width:35%;background:linear-gradient(90deg,#00BFFF,#0080FF)"></div></div>
+        <div class="supply-pct">35%</div>
+      </div>
+      <div class="supply-row">
+        <div class="supply-name">🏆 Airdrop</div>
+        <div class="supply-bar-wrap"><div class="supply-bar" style="width:25%;background:linear-gradient(90deg,#FFD700,#FFA500)"></div></div>
+        <div class="supply-pct">25%</div>
+      </div>
+      <div class="supply-row">
+        <div class="supply-name">🛠 Team / Dev</div>
+        <div class="supply-bar-wrap"><div class="supply-bar" style="width:10%;background:linear-gradient(90deg,#CC88FF,#9933FF)"></div></div>
+        <div class="supply-pct">10%</div>
+      </div>
+      <div class="supply-row">
+        <div class="supply-name">🎮 Ecosystem</div>
+        <div class="supply-bar-wrap"><div class="supply-bar" style="width:10%;background:linear-gradient(90deg,#00FF88,#009955)"></div></div>
+        <div class="supply-pct">10%</div>
+      </div>
+    </div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--dim);margin-top:12px;">* Indicative distribution — verify on-chain</div>
+  </div>
+
+  <!-- TOKENOMICS / LOCK PROOF -->
+  <div class="tokenomics-section fade-in">
+    <div class="section-title">Tokenomics & Lock Proof</div>
+    <div class="lock-grid">
+      <div class="lock-card">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">LP Locked</div>
+        <div class="lock-val">Verify on Unicrypt</div>
+        <div class="lock-note">Base liquidity lock status</div>
+      </div>
+      <div class="lock-card">
+        <div class="lock-icon">📊</div>
+        <div class="lock-title">Tax</div>
+        <div class="lock-val">0 / 0</div>
+        <div class="lock-note">Buy / Sell tax</div>
+      </div>
+      <div class="lock-card">
+        <div class="lock-icon">🏦</div>
+        <div class="lock-title">Total Supply</div>
+        <div class="lock-val" id="total-supply">—</div>
+        <div class="lock-note">Fixed supply token</div>
+      </div>
+      <div class="lock-card">
+        <div class="lock-icon">✅</div>
+        <div class="lock-title">Renounced</div>
+        <div class="lock-val">Verify on Basescan</div>
+        <div class="lock-note">Contract ownership</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NFT TEASER -->
+  <div class="nft-section fade-in">
+    <div class="nft-title">🎴 AI Agent NFT Collection — Coming Soon</div>
+    <div class="nft-cards">
+      <div class="nft-card">
+        <span class="nft-avatar">🤖</span>
+        <div class="nft-card-name">STRIKER-7</div>
+        <div class="nft-card-tier">⭐ LEGENDARY</div>
+      </div>
+      <div class="nft-card">
+        <span class="nft-avatar">🧠</span>
+        <div class="nft-card-name">TACTICIAN</div>
+        <div class="nft-card-tier">🔷 EPIC</div>
+      </div>
+      <div class="nft-card">
+        <span class="nft-avatar">⚡</span>
+        <div class="nft-card-name">SPEEDBOT</div>
+        <div class="nft-card-tier">🔷 EPIC</div>
+      </div>
+      <div class="nft-card">
+        <span class="nft-avatar">🛡️</span>
+        <div class="nft-card-name">GUARDIAN</div>
+        <div class="nft-card-tier">💎 RARE</div>
+      </div>
+      <div class="nft-card">
+        <span class="nft-avatar">🎯</span>
+        <div class="nft-card-name">PRECISION</div>
+        <div class="nft-card-tier">💎 RARE</div>
+      </div>
+      <div class="nft-card" style="opacity:0.4;filter:blur(2px);">
+        <span class="nft-avatar">❓</span>
+        <div class="nft-card-name">UNKNOWN</div>
+        <div class="nft-card-tier">🔒 LOCKED</div>
+      </div>
+    </div>
+    <div class="nft-coming-soon">FULL COLLECTION UNLOCKS AT SEASON LAUNCH</div>
+  </div>
+
+  <!-- ADDRESSES -->
+  <div class="address-section fade-in">
+    <div class="section-title">📋 Contract Addresses</div>
+    <div class="addr-row">
+      <div>
+        <div class="addr-label">Token Contract (CA)</div>
+        <div class="addr-val">0x08d1c6b78e8aa80E0C505829C30C0f81F984a668</div>
+      </div>
+      <button class="copy-btn" onclick="copyAddr(this,'0x08d1c6b78e8aa80E0C505829C30C0f81F984a668')">COPY</button>
+    </div>
+    <div class="addr-row">
+      <div>
+        <div class="addr-label">Pair Address</div>
+        <div class="addr-val">0x1de0291e237010d48d89906d40f5425e184a714a2dcafe97538eb7d525126464</div>
+      </div>
+      <button class="copy-btn" onclick="copyAddr(this,'0x1de0291e237010d48d89906d40f5425e184a714a2dcafe97538eb7d525126464')">COPY</button>
+    </div>
+  </div>
+
+  <!-- EXTERNAL LINKS -->
+  <div class="links-row fade-in">
+    <a class="link-btn" href="https://dexscreener.com/base/0x1de0291e237010d48d89906d40f5425e184a714a2dcafe97538eb7d525126464" target="_blank">📊 DexScreener</a>
+    <a class="link-btn" href="https://basescan.org/address/0x08d1c6b78e8aa80E0C505829C30C0f81F984a668" target="_blank">🔍 Basescan</a>
+    <a class="link-btn" href="https://agentscup.com" target="_blank">🌐 Website</a>
+    <a class="link-btn" href="https://twitter.com/agentscup" target="_blank">🐦 Twitter / X</a>
+  </div>
+
+</div>
+
+<script>
+  const PAIR = '0x1de0291e237010d48d89906d40f5425e184a714a2dcafe97538eb7d525126464';
+  const API_URL = `https://api.dexscreener.com/latest/dex/pairs/base/${PAIR}`;
+
+  function fmt(n, decimals = 2) {
+    if (n === undefined || n === null || isNaN(n)) return '—';
+    if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e3) return '$' + (n / 1e3).toFixed(2) + 'K';
+    return '$' + n.toFixed(decimals);
+  }
+
+  function fmtPrice(p) {
+    if (!p) return '—';
+    const n = parseFloat(p);
+    if (n < 0.000001) return '$' + n.toExponential(3);
+    if (n < 0.01) return '$' + n.toFixed(8);
+    if (n < 1) return '$' + n.toFixed(6);
+    return '$' + n.toFixed(4);
+  }
+
+  function changeBadge(val, label) {
+    if (val === undefined || val === null) return `<span class="change-badge neu">${label} —</span>`;
+    const n = parseFloat(val);
+    const cls = n > 0 ? 'pos' : n < 0 ? 'neg' : 'neu';
+    const sign = n > 0 ? '+' : '';
+    return `<span class="change-badge ${cls}">${label} ${sign}${n.toFixed(2)}%</span>`;
+  }
+
+  async function fetchData() {
+    const btn = document.getElementById('refreshBtn');
+    btn.classList.add('spinning');
+
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const pair = data?.pair || data?.pairs?.[0];
+
+      if (!pair) throw new Error('No pair data');
+
+      document.getElementById('price').textContent = fmtPrice(pair.priceUsd);
+
+      const c = pair.priceChange || {};
+      document.getElementById('changes').innerHTML =
+        changeBadge(c.m5, '5M') +
+        changeBadge(c.h1, '1H') +
+        changeBadge(c.h6, '6H') +
+        changeBadge(c.h24, '24H');
+
+      const v = pair.volume || {};
+      document.getElementById('vol24h').textContent = fmt(v.h24);
+      document.getElementById('liq').textContent = fmt(pair.liquidity?.usd);
+      document.getElementById('mcap').textContent = fmt(pair.marketCap);
+      document.getElementById('fdv').textContent = fmt(pair.fdv);
+      document.getElementById('total-supply').textContent =
+        pair.baseToken?.totalSupply
+          ? Number(pair.baseToken.totalSupply).toLocaleString()
+          : '—';
+
+      const txns = pair.txns?.h24 || {};
+      const buys = parseInt(txns.buys) || 0;
+      const sells = parseInt(txns.sells) || 0;
+      const total = buys + sells || 1;
+      const buyPct = ((buys / total) * 100).toFixed(1);
+      const sellPct = ((sells / total) * 100).toFixed(1);
+
+      document.getElementById('buys').textContent = buys.toLocaleString();
+      document.getElementById('sells').textContent = sells.toLocaleString();
+      document.getElementById('buy-bar').style.width = buyPct + '%';
+      document.getElementById('sell-bar').style.width = sellPct + '%';
+      document.getElementById('buy-pct').textContent = buyPct + '%';
+      document.getElementById('sell-pct').textContent = sellPct + '%';
+
+      document.getElementById('errorMsg').style.display = 'none';
+    } catch (e) {
+      document.getElementById('errorMsg').style.display = 'block';
+    }
+
+    document.getElementById('last-refresh').textContent = new Date().toLocaleTimeString();
+    btn.classList.remove('spinning');
+  }
+
+  function copyAddr(btn, addr) {
+    navigator.clipboard.writeText(addr).then(() => {
+      btn.textContent = '✓ COPIED';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'COPY';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Countdown to tonight at 20:00 UTC
+  function updateCountdown() {
+    const now = new Date();
+    const target = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 20, 0, 0));
+    if (now >= target) target.setUTCDate(target.getUTCDate() + 1);
+    const diff = target - now;
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+    const opts = { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'UTC', timeZoneName:'short' };
+    document.getElementById('event-time-label').textContent = target.toLocaleString('en-US', opts);
+  }
+
+  fetchData();
+  setInterval(fetchData, 30000);
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+</body>
+</html>
